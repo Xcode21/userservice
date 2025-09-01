@@ -1,0 +1,40 @@
+server:
+  port: 8099
+spring:
+  application:
+    name: "userservice"
+  devtools:
+    add-properties: false
+  flyway:
+      enabled: true
+      url: jdbc:postgresql://localhost:5432/usersdb
+      user: app
+      password: secret
+      locations: classpath:db/migration
+  jackson:
+      default-property-inclusion: non_null
+  profiles:
+    include: null
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/migration/V1__create_users_table.sql
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8099"
+adapters:
+  r2dbc:
+    host: localhost
+    port: 5432
+    database: usersdb
+    schema: public
+    username: app
+    password: secret
